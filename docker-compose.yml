@@ -47,8 +47,8 @@ services:
       - cargo-cache:/usr/local/cargo/registry
       - target-cache:/usr/src/app/target
     ports:
-      - "8081:8080"
-      - "9229:9229"  # Debug port
+      - "127.0.0.1:8081:8080"
+      - "127.0.0.1:9229:9229"  # Debug port
     networks:
       - iso-code-net
     command: cargo watch -x run
@@ -76,7 +76,7 @@ services:
     container_name: iso-code-prometheus
     restart: unless-stopped
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
@@ -98,9 +98,9 @@ services:
     container_name: iso-code-grafana
     restart: unless-stopped
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}  # troque no .env; só acessível nesta máquina
     volumes:
       - grafana-data:/var/lib/grafana
       - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
